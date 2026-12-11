@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Martins Event — Aluguer de carros clássicos para casamentos e eventos</title>
+  <meta name="description" content="Aluguer de carros clássicos com motorista para casamentos, batizados, aniversários e eventos em Portugal: Volkswagen Carocha de 1962, Mercedes-Benz 220 S e Volkswagen Pão de Forma T1.">
+  <link rel="icon" href="images/logo-embleme.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a href="#" class="logo"><img src="images/logo-embleme.svg" alt="" class="logo-embleme">Martins <span>Event</span></a>
+    <button class="burger" aria-label="Abrir o menu" aria-expanded="false">☰</button>
+    <nav class="menu">
+      <a href="#frota">Os nossos carros</a>
+      <a href="#preco">Preço</a>
+      <a href="#faq">Perguntas</a>
+      <a href="#reserva" class="btn btn-small">Reservar</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Casamentos · Batizados · Eventos</p>
+      <h1>Chegue com elegância<br>no dia mais importante</h1>
+      <p class="lead">Três carros clássicos cheios de charme, conduzidos pelo nosso motorista. Para que cada chegada se torne uma recordação.</p>
+      <div class="hero-actions">
+        <a href="#reserva" class="btn">Pedir orçamento</a>
+        <a href="#frota" class="btn btn-ghost">Ver os carros</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="atouts">
+    <div><strong>Motorista incluído</strong><span>Aproveite o dia, nós conduzimos</span></div>
+    <div><strong>Carros com carácter</strong><span>Carocha de 1962, Mercedes 220 S, Pão de Forma T1</span></div>
+    <div><strong>Todo o Portugal</strong><span>Orçamento à medida, consoante a distância</span></div>
+  </section>
+
+  <section id="frota" class="section">
+    <h2>A nossa frota</h2>
+    <p class="section-intro">Três carros clássicos cuidadosamente mantidos, cada um com o seu carácter.</p>
+    <div class="grille-voitures" id="grille-voitures"><!-- preenchido por script.js --></div>
+  </section>
+
+  <section id="preco" class="section section-alt">
+    <h2>O nosso preço</h2>
+    <p class="section-intro">Deslocamo-nos a todo o país: o preço é calculado consoante a distância do seu evento.</p>
+    <div class="grille-formules tarif-unique">
+      <div class="formule vedette">
+        <h3>Dia completo com motorista</h3>
+        <p class="prix"><span>Sob consulta</span></p>
+        <ul>
+          <li>Carro à sua disposição durante o dia</li>
+          <li>Serviço em todo o Portugal</li>
+          <li>Motorista incluído</li>
+          <li>À escolha: Carocha, Mercedes 220 S ou Pão de Forma T1</li>
+          <li>Música a bordo no Mercedes e no Pão de Forma</li>
+        </ul>
+        <a href="#reserva" class="btn">Pedir orçamento</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserva" class="section">
+    <h2>Pedido de reserva</h2>
+    <p class="section-intro">Indique a data e o local: confirmamos a disponibilidade e enviamos-lhe o orçamento.</p>
+    <form id="form-reservation" class="formulaire" novalidate>
+      <div class="champ">
+        <label for="nom">Nome *</label>
+        <input id="nom" name="nom" required autocomplete="name">
+      </div>
+      <div class="champ">
+        <label for="email">E-mail *</label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+      </div>
+      <div class="champ">
+        <label for="tel">Telefone *</label>
+        <input id="tel" name="tel" type="tel" required autocomplete="tel">
+      </div>
+      <div class="champ">
+        <label for="date">Data do evento *</label>
+        <input id="date" name="date" type="date" required>
+      </div>
+      <div class="champ">
+        <label for="evenement">Tipo de evento</label>
+        <select id="evenement" name="evenement">
+          <option>Casamento</option>
+          <option>Batizado</option>
+          <option>Aniversário</option>
+          <option>Festa / gala</option>
+          <option>Filmagem / sessão fotográfica</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="champ">
+        <label for="voiture">Carro pretendido</label>
+        <select id="voiture" name="voiture"><!-- preenchido por script.js --></select>
+      </div>
+      <div class="champ champ-large">
+        <label for="lieu">Local do evento (cidade / morada) *</label>
+        <input id="lieu" name="lieu" required>
+      </div>
+      <div class="champ champ-large">
+        <label for="message">A sua mensagem</label>
+        <textarea id="message" name="message" rows="4" placeholder="Horários, número de trajetos, igreja, quinta…"></textarea>
+      </div>
+      <div class="champ-large">
+        <button type="submit" class="btn">Enviar pedido</button>
+        <p id="form-retour" class="form-retour" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <section id="faq" class="section section-alt">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details>
+        <summary>Como faço uma reserva?</summary>
+        <p>Preencha o formulário de pedido de reserva ou contacte-nos por telefone ou e-mail. Confirmamos a disponibilidade do carro para a sua data e enviamos-lhe o orçamento. A reserva fica confirmada após o pagamento do sinal.</p>
+      </details>
+      <details>
+        <summary>É pedido um sinal?</summary>
+        <p>Sim, para garantir a sua data é pedido um sinal no momento da reserva.</p>
+      </details>
+      <details>
+        <summary>E se tiver de cancelar?</summary>
+        <p>O sinal é reembolsado se o cancelamento for feito pelo menos 14 dias antes do evento. Depois desse prazo, o sinal não é reembolsável.</p>
+      </details>
+      <details>
+        <summary>Como é calculado o preço?</summary>
+        <p>O preço inclui o carro e o motorista e depende sobretudo da distância a percorrer até ao local do seu evento. Indique-nos a data e o local e enviamos-lhe um orçamento personalizado.</p>
+      </details>
+      <details>
+        <summary>Deslocam-se a todo o país?</summary>
+        <p>Sim, estamos disponíveis em todo o Portugal, do Minho ao Algarve.</p>
+      </details>
+      <details>
+        <summary>Quantas pessoas cabem em cada carro?</summary>
+        <p>O Volkswagen Carocha tem 4 lugares, o Mercedes-Benz 220 S tem 5 lugares e o Volkswagen Pão de Forma T1 tem 9 lugares, ideal para os padrinhos ou a família.</p>
+      </details>
+      <details>
+        <summary>Posso alugar o carro sem motorista?</summary>
+        <p>Não, os nossos carros são alugados sempre com motorista, para o seu conforto e segurança.</p>
+      </details>
+      <details>
+        <summary>Posso escolher a música?</summary>
+        <p>Sim! O Mercedes-Benz 220 S e o Pão de Forma T1 têm sistema de som integrado: basta trazer a sua música.</p>
+      </details>
+      <details>
+        <summary>Com quanta antecedência devo reservar?</summary>
+        <p>Quanto mais cedo, melhor: os sábados de primavera e verão são as datas mais procuradas para casamentos.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <img src="images/logo-embleme.svg" alt="" class="logo-footer">
+      <p class="logo">Martins <span>Event</span></p>
+      <p>Aluguer de carros clássicos com motorista para os seus eventos.</p>
+    </div>
+    <div>
+      <p><strong>Contacto</strong></p>
+      <p>📞 <a href="tel:+32xxxxxxxxx">+32 xxx xx xx xx</a><br>✉️ <a href="mailto:MartinsEvent@gmail.com">MartinsEvent@gmail.com</a></p>
+    </div>
+    <div>
+      <p><strong>Zona de atuação</strong></p>
+      <p>Todo o Portugal</p>
+    </div>
+    <p class="copyright">© <span id="annee"></span> Martins Event · Termos e condições · Política de privacidade · <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
