@@ -255,9 +255,9 @@ details p { margin-top: .8rem; color: var(--gris); }
 }
 
 /* Packs */
-.grille-packs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem; max-width: 1000px; margin: 0 auto; }
-.pack { background: #fff; border-radius: var(--rayon); padding: 2.2rem 2rem; display: flex; flex-direction: column; border-top: 4px solid var(--or); }
-.pack h3 { font-size: 1.8rem; margin-bottom: .2rem; }
+.grille-packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
+.pack { background: #fff; border-radius: var(--rayon); padding: 2rem 1.6rem; display: flex; flex-direction: column; border-top: 4px solid var(--or); }
+.pack h3 { font-size: 1.6rem; margin-bottom: .2rem; }
 .pack-sous { color: var(--gris); margin-bottom: 1.2rem; }
 .pack ul { list-style: none; padding: 0; margin-bottom: 1.4rem; flex: 1; }
 .pack li { padding: .45rem 0 .45rem 1.6rem; position: relative; border-bottom: 1px solid #f0ebe3; font-size: .95rem; }
@@ -326,3 +326,4 @@ details p { margin-top: .8rem; color: var(--gris); }
 /* Slogan */
 .slogan { font-family: var(--titre); font-style: italic; font-size: 1.2rem; color: var(--or); margin: .2rem 0 .6rem; }
 .hero-slogan { font-family: var(--titre); font-style: italic; font-size: 1.5rem; color: #d9b77e; margin: -.4rem 0 1rem; }
+@media (max-width: 1050px) and (min-width: 821px) { .grille-packs { grid-template-columns: 1fr 1fr; } }
