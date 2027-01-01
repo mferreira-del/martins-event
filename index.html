@@ -60,6 +60,7 @@
           <li>Motorista incluído</li>
           <li>À escolha: Carocha, Mercedes 220 S ou Pão de Forma T1</li>
           <li>Música a bordo no Mercedes e no Pão de Forma</li>
+          <li>Opções: DJ e decoração do carro</li>
         </ul>
         <a href="#reserva" class="btn">Pedir orçamento</a>
       </div>
@@ -101,6 +102,13 @@
         <label for="voiture">Carro pretendido</label>
         <select id="voiture" name="voiture"><!-- preenchido por script.js --></select>
       </div>
+      <fieldset id="options" class="champ-large options" hidden>
+        <legend>Opções para o seu carro</legend>
+        <label class="option"><input type="checkbox" name="options" value="Música"><span><strong>♪ Com música</strong><small>Sistema de som a bordo, com a sua playlist</small></span></label>
+        <label class="option"><input type="checkbox" name="options" value="DJ"><span><strong>🎧 Com DJ</strong><small>Um DJ para animar o seu evento</small></span></label>
+        <label class="option"><input type="checkbox" name="options" value="Decoração"><span><strong>💐 Com decoração</strong><small>Fitas e flores no carro</small></span></label>
+        <p class="options-note">Preço das opções incluído no orçamento.</p>
+      </fieldset>
       <div class="champ champ-large">
         <label for="lieu">Local do evento (cidade / morada) *</label>
         <input id="lieu" name="lieu" required>

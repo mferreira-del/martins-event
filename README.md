@@ -16,6 +16,23 @@ Double-cliquez sur `index.html` : il s'ouvre dans votre navigateur.
 
 Format photo conseillé : paysage, environ 1600 px de large pour la bannière et 1200 × 900 px pour les voitures.
 
+## Photos et vidéos des voitures (diaporama)
+Chaque voiture a son diaporama. Dans `script.js`, en haut, chaque voiture a une ligne `photos` et une ligne `video` :
+
+```js
+photos: ["images/voiture1.jpg", "images/galerie/carocha-2.jpg", "images/galerie/carocha-3.jpg"],
+video: "",
+```
+
+- **Photos** : déposez vos photos dans `images/galerie/` et listez-les dans `photos`. La première est celle qui s'affiche d'abord. Vous pouvez en mettre autant que vous voulez.
+  Format idéal : paysage, au format 4:3, environ 1200 × 900 px, moins de 400 Ko par photo.
+- **Vidéo** : déposez le fichier dans `videos/` (format .mp4, moins de 20 Mo, quelques dizaines de secondes), puis écrivez son chemin, par exemple `video: "videos/t1.mp4"`. Elle s'ajoute à la fin du diaporama, avec un badge « ▶ Vídeo ».
+
+## Options du formulaire
+Quand le client choisit une voiture, le formulaire propose trois options à cocher : Música, DJ et Decoração.
+« Com música » n'est proposé que pour les voitures marquées `musique: true` (Mercedes et Pão de Forma).
+Les options choisies apparaissent dans l'e-mail de demande.
+
 ## Recevoir les demandes automatiquement
 Aujourd'hui, le formulaire ouvre la messagerie du visiteur avec la demande déjà remplie.
 Pour recevoir les demandes directement, sans passer par la messagerie du visiteur, branchez un service
