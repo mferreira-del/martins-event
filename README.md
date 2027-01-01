@@ -37,6 +37,16 @@ Deux packs (Mariage et EVG/EVJF) sont dans la section « Packs » de `index.html
 Le bouton « Choisir ce pack » préremplit le formulaire ; le pack choisi apparaît dans l'e-mail de demande.
 Prix : « Sur devis » pour l'instant (clé `packs.prix`).
 
+## Autres sections
+- **Bandeau « Réservez tôt »** en haut de page : texte dans `i18n.js` (clé `bandeau.t`). Pour l'enlever, supprimez la ligne `<div class="bandeau">` dans `index.html`.
+- **Qui sommes-nous** : textes `quem.*` dans `i18n.js`. Après la séance photo, mettez votre photo dans `images/equipe.jpg` et remplacez le logo dans `<div class="quem-photo">` par `<img src="images/equipe.jpg" alt="">` (une note l'indique dans le code).
+- **Bon cadeau** : textes `oferta.*`. Le bouton préremplit le formulaire avec « Bon cadeau ».
+- **Professionnels** : Pack Séance Photo, tournages, partenariats (textes `pros.*`).
+
+## Aperçu quand on partage le lien
+L'image `images/apercu-partage.jpg` (1200×630) s'affiche quand on envoie le lien du site sur WhatsApp, Facebook, etc.
+Les balises `og:` dans `index.html` contiennent l'adresse complète du site : **à changer si vous prenez un nom de domaine**.
+
 ## Coordonnées
 Tout se change dans `contact.js` : le téléphone et le numéro WhatsApp (encore provisoires), l'e-mail, et les liens Instagram et Facebook.
 Tant qu'un lien Instagram ou Facebook est vide, il n'apparaît pas sur le site.

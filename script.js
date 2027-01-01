@@ -249,3 +249,8 @@ document.querySelectorAll("[data-pack]").forEach(btn => btn.addEventListener("cl
   if (pack === "despedida") selectVoiture.value = "combi-t1";
   majOptions();
 }));
+
+// Boutons « Bon cadeau » et « Professionnels » : préremplit le type de demande
+document.querySelectorAll("[data-evenement]").forEach(btn => btn.addEventListener("click", () => {
+  document.getElementById("evenement").value = btn.dataset.evenement;
+}));

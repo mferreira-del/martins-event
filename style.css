@@ -265,3 +265,60 @@ details p { margin-top: .8rem; color: var(--gris); }
 .pack .prix { font-family: var(--titre); font-size: 1.6rem; margin-bottom: 1rem; text-align: center; }
 .pack .btn { align-self: center; }
 @media (max-width: 820px) { .grille-packs { grid-template-columns: 1fr; } }
+
+/* Bandeau « Réservez tôt » */
+.bandeau { background: var(--encre); color: #efe6d6; text-align: center; font-size: .85rem; padding: .55rem 5vw; }
+.bandeau a { color: #d9b77e; text-decoration: underline; white-space: nowrap; margin-left: .3rem; }
+
+/* Bouton secondaire sur fond clair */
+.btn-ghost-fonce { background: transparent; color: var(--encre); border: 1px solid var(--encre); }
+.btn-ghost-fonce:hover { background: var(--encre); color: #fff; }
+
+/* Qui sommes-nous */
+.quem { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: center; max-width: 1050px; margin: 0 auto; }
+.quem-photo { aspect-ratio: 4/5; border-radius: var(--rayon); background: linear-gradient(160deg, #e9dfcf, #d8c9b0); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; color: var(--gris); overflow: hidden; }
+.quem-photo img { width: 110px; opacity: .55; }
+.quem-photo img[src$=".jpg"] { width: 100%; height: 100%; object-fit: cover; opacity: 1; }
+.quem-texte h2 { text-align: left; margin-bottom: 1.2rem; }
+.quem-texte p { color: #3b3731; margin-bottom: 1rem; font-size: 1.05rem; }
+.quem-texte p:last-child { font-family: var(--titre); font-size: 1.45rem; color: var(--encre); }
+
+/* Bon cadeau */
+.oferta { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3.5rem; align-items: center; max-width: 1050px; margin: 0 auto; }
+.oferta-texte h2 { text-align: left; margin-bottom: .8rem; }
+.oferta-intro { color: var(--gris); margin-bottom: 1.2rem; font-size: 1.05rem; }
+.oferta-texte ul { list-style: none; padding: 0; margin-bottom: 1.8rem; }
+.oferta-texte li { padding: .4rem 0 .4rem 1.6rem; position: relative; }
+.oferta-texte li::before { content: "✓"; position: absolute; left: 0; color: var(--or); font-weight: 600; }
+.carte-cadeau {
+  aspect-ratio: 1.6; border-radius: 16px; padding: 2rem; color: #f3ead9; text-align: center;
+  background: radial-gradient(circle at 20% 10%, #3a342a, #15130f 70%);
+  border: 1px solid #b08d57; box-shadow: 0 20px 40px rgba(0,0,0,.25), inset 0 0 0 8px #15130f, inset 0 0 0 9px #b08d57;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-3deg);
+}
+.carte-cadeau img { width: 54px; filter: brightness(1.5); margin-bottom: .6rem; }
+.cc-titre { font-family: var(--titre); font-size: 2.3rem; color: #d9b77e; line-height: 1; }
+.cc-d { font-size: .9rem; margin: .5rem 0 1rem; letter-spacing: .04em; }
+.cc-logo { font-family: var(--titre); font-size: 1.2rem; font-weight: 600; }
+.cc-logo span { color: #d9b77e; }
+
+/* Professionnels */
+.grille-pros { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 1.5rem; max-width: 1150px; margin: 0 auto; }
+.pro { background: #fff; border-radius: var(--rayon); padding: 2rem 1.7rem; display: flex; flex-direction: column; }
+.pro h3 { font-size: 1.5rem; margin-bottom: .6rem; }
+.pro > p { color: var(--gris); font-size: .95rem; margin-bottom: 1rem; flex: 1; }
+.pro-vedette { border-top: 4px solid var(--or); }
+.pro-vedette > p { flex: 0; }
+.pro ul { list-style: none; padding: 0; margin-bottom: 1rem; flex: 1; }
+.pro li { padding: .35rem 0 .35rem 1.6rem; position: relative; font-size: .95rem; }
+.pro li::before { content: "✓"; position: absolute; left: 0; color: var(--or); font-weight: 600; }
+.pro .prix { font-family: var(--titre); font-size: 1.5rem; margin-bottom: 1rem; }
+.pro .btn { align-self: flex-start; }
+
+@media (max-width: 820px) {
+  .quem, .oferta, .grille-pros { grid-template-columns: 1fr; gap: 2rem; }
+  .quem-photo { aspect-ratio: 4/3; }
+  .quem-texte h2, .oferta-texte h2 { text-align: center; }
+  .carte-cadeau { max-width: 340px; margin: 0 auto; width: 100%; }
+}
+@media (max-width: 820px) { .bandeau { font-size: .74rem; padding: .45rem 4vw; line-height: 1.45; } }

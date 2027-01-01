@@ -5,12 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n-titre="meta.titre">Martins Event — Aluguer de carros clássicos para casamentos e eventos no Porto</title>
   <meta name="description" data-i18n-desc="meta.desc" content="Aluguer de carros clássicos com motorista para casamentos, batizados, aniversários e eventos no Porto e arredores (Penafiel, Paredes, Marco de Canaveses): Volkswagen Carocha de 1962, Mercedes-Benz 220 S, Volkswagen Pão de Forma T1 e Volkswagen Iltis.">
+  <!-- Aperçu quand on partage le lien (WhatsApp, Facebook…). À mettre à jour si l'adresse du site change. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Martins Event">
+  <meta property="og:title" content="Martins Event — Carros clássicos com motorista para casamentos e eventos">
+  <meta property="og:description" content="Carocha de 1962, Mercedes 220 S, Pão de Forma T1 e Iltis, com motorista. Porto e arredores. Peça o seu orçamento!">
+  <meta property="og:url" content="https://mferreira-del.github.io/martins-event/">
+  <meta property="og:image" content="https://mferreira-del.github.io/martins-event/images/apercu-partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mercedes-Benz 220 S clássico preto ao pôr do sol — Martins Event">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/logo-embleme.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <div class="bandeau"><span data-i18n="bandeau.t">💍 Época de casamentos: as datas de maio a setembro são as mais procuradas. Reserve cedo!</span> <a href="#reserva" data-i18n="bandeau.lien">Verificar disponibilidade</a></div>
 
   <header class="nav">
     <a href="#" class="logo"><img src="images/logo-embleme.svg" alt="" class="logo-embleme">Martins <span>Event</span></a>
@@ -25,8 +41,8 @@
     <nav class="menu">
       <a href="#frota" data-i18n="nav.carros">Os nossos carros</a>
       <a href="#packs" data-i18n="nav.packs">Packs</a>
-      <a href="#como" data-i18n="nav.como">Como funciona</a>
-      <a href="#preco" data-i18n="nav.preco">Preço</a>
+      <a href="#oferta" data-i18n="nav.oferta">Vale-oferta</a>
+      <a href="#pros" data-i18n="nav.pros">Profissionais</a>
       <a href="#faq" data-i18n="nav.faq">Perguntas</a>
       <a href="#reserva" class="btn btn-small" data-i18n="nav.reservar">Reservar</a>
     </nav>
@@ -114,6 +130,78 @@
     </div>
   </section>
 
+  <section id="quem" class="section section-alt">
+    <div class="quem">
+      <div class="quem-photo"><!-- Remplacer par <img src="images/equipe.jpg" alt=""> après la séance photo -->
+        <img src="images/logo-embleme.svg" alt=""><span data-i18n="quem.photo">Foto em breve</span>
+      </div>
+      <div class="quem-texte">
+        <h2 data-i18n="quem.titre">Quem somos</h2>
+        <p data-i18n="quem.p1"></p>
+        <p data-i18n="quem.p2"></p>
+        <p data-i18n="quem.p3"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="oferta" class="section">
+    <div class="oferta">
+      <div class="oferta-texte">
+        <h2 data-i18n="oferta.titre">Ofereça um passeio num carro clássico</h2>
+        <p class="oferta-intro" data-i18n="oferta.intro"></p>
+        <ul>
+          <li data-i18n="oferta.l1"></li><li data-i18n="oferta.l2"></li><li data-i18n="oferta.l3"></li><li data-i18n="oferta.l4"></li>
+        </ul>
+        <a href="#reserva" class="btn" data-evenement="vale" data-i18n="oferta.bouton">Pedir um vale-oferta</a>
+      </div>
+      <div class="carte-cadeau" aria-hidden="true">
+        <img src="images/logo-embleme.svg" alt="">
+        <p class="cc-titre" data-i18n="oferta.carte">Vale-Oferta</p>
+        <p class="cc-d" data-i18n="oferta.carte.d">Um passeio num carro clássico</p>
+        <p class="cc-logo">Martins <span>Event</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pros" class="section section-alt">
+    <h2 data-i18n="pros.titre">Para profissionais</h2>
+    <p class="section-intro" data-i18n="pros.intro"></p>
+    <div class="grille-pros">
+      <article class="pro pro-vedette">
+        <h3 data-i18n="pros.photo.t">📸 Pack Sessão Fotográfica</h3>
+        <p data-i18n="pros.photo.d"></p>
+        <ul><li data-i18n="pros.photo.l1"></li><li data-i18n="pros.photo.l2"></li><li data-i18n="pros.photo.l3"></li></ul>
+        <p class="prix"><span data-i18n="packs.prix">Sob consulta</span></p>
+        <a href="#reserva" class="btn" data-pack="foto" data-i18n="pros.photo.bouton">Escolher este pack</a>
+      </article>
+      <article class="pro">
+        <h3 data-i18n="pros.film.t">🎬 Filmagens, publicidade e videoclipes</h3>
+        <p data-i18n="pros.film.d"></p>
+        <a href="#reserva" class="btn btn-ghost-fonce" data-evenement="foto" data-i18n="pros.bouton">Falar connosco</a>
+      </article>
+      <article class="pro">
+        <h3 data-i18n="pros.part.t">💐 Organizadores de casamentos e quintas</h3>
+        <p data-i18n="pros.part.d"></p>
+        <a href="#reserva" class="btn btn-ghost-fonce" data-evenement="parceria" data-i18n="pros.bouton">Falar connosco</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <h2 data-i18n="faq.titre">Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary data-i18n="faq.1.q"></summary><p data-i18n="faq.1.r"></p></details>
+      <details><summary data-i18n="faq.2.q"></summary><p data-i18n="faq.2.r"></p></details>
+      <details><summary data-i18n="faq.3.q"></summary><p data-i18n="faq.3.r"></p></details>
+      <details><summary data-i18n="faq.4.q"></summary><p data-i18n="faq.4.r"></p></details>
+      <details><summary data-i18n="faq.5.q"></summary><p data-i18n="faq.5.r"></p></details>
+      <details><summary data-i18n="faq.6.q"></summary><p data-i18n="faq.6.r"></p></details>
+      <details><summary data-i18n="faq.7.q"></summary><p data-i18n="faq.7.r"></p></details>
+      <details><summary data-i18n="faq.8.q"></summary><p data-i18n="faq.8.r"></p></details>
+      <details><summary data-i18n="faq.9.q"></summary><p data-i18n="faq.9.r"></p></details>
+    </div>
+  </section>
+
   <section id="reserva" class="section section-alt">
     <h2 data-i18n="res.titre">Pedido de reserva</h2>
     <p class="section-intro" data-i18n="res.intro">Indique a data e o local: confirmamos a disponibilidade e enviamos-lhe o orçamento.</p>
@@ -143,6 +231,8 @@
           <option value="despedida" data-i18n="res.ev.despedida">Despedida de solteiro(a)</option>
           <option value="festa" data-i18n="res.ev.festa">Festa / gala</option>
           <option value="foto" data-i18n="res.ev.foto">Filmagem / sessão fotográfica</option>
+          <option value="vale" data-i18n="res.ev.vale">Vale-oferta</option>
+          <option value="parceria" data-i18n="res.ev.parceria">Parceria profissional</option>
           <option value="outro" data-i18n="res.ev.outro">Outro</option>
         </select>
       </div>
@@ -152,6 +242,7 @@
           <option value="" data-i18n="res.pack.aucun">Sem pack</option>
           <option value="casamento" data-i18n="res.pack.casamento">Pack Casamento</option>
           <option value="despedida" data-i18n="res.pack.despedida">Pack Despedida de Solteiro(a)</option>
+          <option value="foto" data-i18n="res.pack.foto">Pack Sessão Fotográfica</option>
         </select>
       </div>
       <div class="champ">
@@ -179,21 +270,6 @@
         <p id="form-retour" class="form-retour" role="status"></p>
       </div>
     </form>
-  </section>
-
-  <section id="faq" class="section">
-    <h2 data-i18n="faq.titre">Perguntas frequentes</h2>
-    <div class="faq">
-      <details><summary data-i18n="faq.1.q"></summary><p data-i18n="faq.1.r"></p></details>
-      <details><summary data-i18n="faq.2.q"></summary><p data-i18n="faq.2.r"></p></details>
-      <details><summary data-i18n="faq.3.q"></summary><p data-i18n="faq.3.r"></p></details>
-      <details><summary data-i18n="faq.4.q"></summary><p data-i18n="faq.4.r"></p></details>
-      <details><summary data-i18n="faq.5.q"></summary><p data-i18n="faq.5.r"></p></details>
-      <details><summary data-i18n="faq.6.q"></summary><p data-i18n="faq.6.r"></p></details>
-      <details><summary data-i18n="faq.7.q"></summary><p data-i18n="faq.7.r"></p></details>
-      <details><summary data-i18n="faq.8.q"></summary><p data-i18n="faq.8.r"></p></details>
-      <details><summary data-i18n="faq.9.q"></summary><p data-i18n="faq.9.r"></p></details>
-    </div>
   </section>
 
   <footer class="footer">
