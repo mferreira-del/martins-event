@@ -322,3 +322,7 @@ details p { margin-top: .8rem; color: var(--gris); }
   .carte-cadeau { max-width: 340px; margin: 0 auto; width: 100%; }
 }
 @media (max-width: 820px) { .bandeau { font-size: .74rem; padding: .45rem 4vw; line-height: 1.45; } }
+
+/* Slogan */
+.slogan { font-family: var(--titre); font-style: italic; font-size: 1.2rem; color: var(--or); margin: .2rem 0 .6rem; }
+.hero-slogan { font-family: var(--titre); font-style: italic; font-size: 1.5rem; color: #d9b77e; margin: -.4rem 0 1rem; }
