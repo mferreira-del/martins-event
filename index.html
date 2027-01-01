@@ -24,6 +24,7 @@
     </div>
     <nav class="menu">
       <a href="#frota" data-i18n="nav.carros">Os nossos carros</a>
+      <a href="#packs" data-i18n="nav.packs">Packs</a>
       <a href="#como" data-i18n="nav.como">Como funciona</a>
       <a href="#preco" data-i18n="nav.preco">Preço</a>
       <a href="#faq" data-i18n="nav.faq">Perguntas</a>
@@ -55,7 +56,35 @@
     <div class="grille-voitures" id="grille-voitures"><!-- preenchido por script.js --></div>
   </section>
 
-  <section id="como" class="section section-alt">
+  <section id="packs" class="section section-alt">
+    <h2 data-i18n="packs.titre">Os nossos packs</h2>
+    <p class="section-intro" data-i18n="packs.intro">Tudo o que precisa para um dia inesquecível, num só pedido.</p>
+    <div class="grille-packs">
+      <article class="pack">
+        <h3 data-i18n="pack.cas.t">💍 Pack Casamento</h3>
+        <p class="pack-sous" data-i18n="pack.cas.sous">Para o dia mais importante</p>
+        <ul>
+          <li data-i18n="pack.cas.l1"></li><li data-i18n="pack.cas.l2"></li><li data-i18n="pack.cas.l3"></li>
+          <li data-i18n="pack.cas.l4"></li><li data-i18n="pack.cas.l5"></li><li data-i18n="pack.cas.l6"></li>
+          <li data-i18n="pack.cas.l7"></li><li data-i18n="pack.cas.l8"></li><li data-i18n="packs.chauffeur"></li>
+        </ul>
+        <p class="prix"><span data-i18n="packs.prix">Sob consulta</span></p>
+        <a href="#reserva" class="btn" data-pack="casamento" data-i18n="packs.choisir">Escolher este pack</a>
+      </article>
+      <article class="pack">
+        <h3 data-i18n="pack.evg.t">🎉 Pack Despedida de Solteiro(a)</h3>
+        <p class="pack-sous" data-i18n="pack.evg.sous">Uma noite inesquecível com os amigos</p>
+        <ul>
+          <li data-i18n="pack.evg.l1"></li><li data-i18n="pack.evg.l2"></li><li data-i18n="pack.evg.l3"></li>
+          <li data-i18n="pack.evg.l4"></li><li data-i18n="pack.evg.l5"></li><li data-i18n="packs.chauffeur"></li>
+        </ul>
+        <p class="prix"><span data-i18n="packs.prix">Sob consulta</span></p>
+        <a href="#reserva" class="btn" data-pack="despedida" data-i18n="packs.choisir">Escolher este pack</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="como" class="section">
     <h2 data-i18n="como.titre">Como funciona</h2>
     <p class="section-intro" data-i18n="como.intro">Reservar o seu carro é simples, em três passos.</p>
     <ol class="etapes">
@@ -111,9 +140,18 @@
           <option value="casamento" data-i18n="res.ev.casamento">Casamento</option>
           <option value="batizado" data-i18n="res.ev.batizado">Batizado</option>
           <option value="aniversario" data-i18n="res.ev.aniversario">Aniversário</option>
+          <option value="despedida" data-i18n="res.ev.despedida">Despedida de solteiro(a)</option>
           <option value="festa" data-i18n="res.ev.festa">Festa / gala</option>
           <option value="foto" data-i18n="res.ev.foto">Filmagem / sessão fotográfica</option>
           <option value="outro" data-i18n="res.ev.outro">Outro</option>
+        </select>
+      </div>
+      <div class="champ">
+        <label for="pack" data-i18n="res.pack">Pack</label>
+        <select id="pack" name="pack">
+          <option value="" data-i18n="res.pack.aucun">Sem pack</option>
+          <option value="casamento" data-i18n="res.pack.casamento">Pack Casamento</option>
+          <option value="despedida" data-i18n="res.pack.despedida">Pack Despedida de Solteiro(a)</option>
         </select>
       </div>
       <div class="champ">

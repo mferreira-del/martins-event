@@ -32,6 +32,11 @@ Format photo conseillé : paysage, environ 1600 px de large pour la bannière et
 - Pour modifier un texte, changez-le dans `i18n.js`, **dans les 3 langues**.
 - Les conditions générales (`termos.html`) ont un bloc par langue.
 
+## Packs
+Deux packs (Mariage et EVG/EVJF) sont dans la section « Packs » de `index.html`. Leurs textes sont dans `i18n.js` (clés `pack.cas.*` et `pack.evg.*`).
+Le bouton « Choisir ce pack » préremplit le formulaire ; le pack choisi apparaît dans l'e-mail de demande.
+Prix : « Sur devis » pour l'instant (clé `packs.prix`).
+
 ## Coordonnées
 Tout se change dans `contact.js` : le téléphone et le numéro WhatsApp (encore provisoires), l'e-mail, et les liens Instagram et Facebook.
 Tant qu'un lien Instagram ou Facebook est vide, il n'apparaît pas sur le site.

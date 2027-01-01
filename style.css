@@ -253,3 +253,15 @@ details p { margin-top: .8rem; color: var(--gris); }
   .menu.menu-simple { display: flex; position: static; padding: 0; border: none; background: none; flex-direction: row; }
   .page-termos .nav { flex-wrap: wrap; }
 }
+
+/* Packs */
+.grille-packs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem; max-width: 1000px; margin: 0 auto; }
+.pack { background: #fff; border-radius: var(--rayon); padding: 2.2rem 2rem; display: flex; flex-direction: column; border-top: 4px solid var(--or); }
+.pack h3 { font-size: 1.8rem; margin-bottom: .2rem; }
+.pack-sous { color: var(--gris); margin-bottom: 1.2rem; }
+.pack ul { list-style: none; padding: 0; margin-bottom: 1.4rem; flex: 1; }
+.pack li { padding: .45rem 0 .45rem 1.6rem; position: relative; border-bottom: 1px solid #f0ebe3; font-size: .95rem; }
+.pack li::before { content: "✓"; position: absolute; left: 0; color: var(--or); font-weight: 600; }
+.pack .prix { font-family: var(--titre); font-size: 1.6rem; margin-bottom: 1rem; text-align: center; }
+.pack .btn { align-self: center; }
+@media (max-width: 820px) { .grille-packs { grid-template-columns: 1fr; } }

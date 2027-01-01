@@ -214,6 +214,7 @@ form.addEventListener("submit", e => {
     `${t("mail.tel")}: ${d.tel}`,
     `${t("mail.date")}: ${new Date(d.date).toLocaleDateString({ pt: "pt-PT", fr: "fr-FR", en: "en-GB" }[langue])}`,
     `${t("mail.evenement")}: ${evenement}`,
+    `${t("mail.pack")}: ${d.pack ? t("res.pack." + d.pack) : "-"}`,
     `${t("mail.voiture")}: ${voiture ? tr(voiture.nom) : t("res.sanspref")}`,
     `${t("mail.options")}: ${options.join(", ") || "-"}`,
     `${t("mail.lieu")}: ${d.lieu || "-"}`,
@@ -238,3 +239,13 @@ document.addEventListener("langue", () => {
   if (retour.textContent) retour.textContent = t(retour.classList.contains("ok") ? "res.ok" : "res.erreur");
 });
 appliquerLangue();
+
+// Bouton « Choisir ce pack » : préremplit le pack, le type d'événement (et le T1 pour l'EVG)
+const selectPack = document.getElementById("pack");
+document.querySelectorAll("[data-pack]").forEach(btn => btn.addEventListener("click", () => {
+  const pack = btn.dataset.pack;
+  selectPack.value = pack;
+  document.getElementById("evenement").value = pack;
+  if (pack === "despedida") selectVoiture.value = "combi-t1";
+  majOptions();
+}));
