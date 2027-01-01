@@ -38,7 +38,7 @@ Tant qu'un lien Instagram ou Facebook est vide, il n'apparaît pas sur le site.
 
 ## À compléter avant publication
 - `contact.js` : le vrai numéro de téléphone et de WhatsApp.
-- `termos.html` : nom ou dénomination légale, NIF et adresse, dans les 3 blocs de langue (cherchez les crochets `[ ]`).
+- `termos.html`, plus tard : dénomination légale, NIF et adresse, dans les 3 blocs de langue (cherchez « À COMPLÉTER PLUS TARD »).
 
 ## Photos et vidéos des voitures (diaporama)
 Chaque voiture a son diaporama. Dans `script.js`, en haut, chaque voiture a une ligne `photos` et une ligne `video` :
