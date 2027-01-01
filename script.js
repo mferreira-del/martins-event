@@ -40,6 +40,18 @@ const VOITURES = [
     video: "",
     couleur: ["#2a2724", "#6b5e4f"],
   },
+  {
+    id: "iltis",
+    nom: "Volkswagen Iltis",
+    annee: "",
+    places: 4,
+    couleurTexte: "Verde",
+    description: "O jipe descapotável de carácter: original e aventureiro, perfeito para casamentos no campo e sessões fotográficas diferentes.",
+    musique: false,
+    photos: [],
+    video: "",
+    couleur: ["#5b6146", "#2f3325"],
+  },
 ];
 
 // Adresse qui reçoit les demandes de réservation (voir README pour un envoi automatique).
@@ -57,11 +69,12 @@ function galerieHTML(v) {
     slides.push(`<div class="slide"><video src="${v.video}" poster="${v.photos[0]}" controls playsinline preload="none"></video></div>`);
   }
   const n = slides.length;
+  if (!n) slides.push('<div class="slide slide-vide"><span>Fotos em breve</span></div>');
   return `
     <div class="galerie" style="--fond: linear-gradient(135deg, ${v.couleur[0]}, ${v.couleur[1]})">
       <div class="piste">${slides.join("")}</div>
       <span class="tag">${v.places} lugares</span>
-      ${n > 1 ? `
+      ${slides.length > 1 ? `
         <button class="fleche prec" aria-label="Foto anterior">‹</button>
         <button class="fleche suiv" aria-label="Foto seguinte">›</button>
         <div class="points">${slides.map((_, i) =>
@@ -103,7 +116,7 @@ function afficherVoitures() {
         <p class="desc">${v.description}</p>
         ${v.musique ? '<span class="atout">♪ Sistema de som integrado</span>' : ""}
         <div class="carte-pied">
-          <span class="tarif">Preço <strong>sob consulta</strong></span>
+          <span class="tarif"><strong>Sob consulta</strong></span>
           <a href="#reserva" class="btn btn-small" data-voiture="${v.id}">Reservar</a>
         </div>
       </div>`;

@@ -88,7 +88,7 @@ h1, h2, h3 { font-family: var(--titre); font-weight: 600; line-height: 1.15; }
 .filtre.actif, .filtre:hover { background: var(--encre); color: #fff; border-color: var(--encre); }
 
 /* Cartes voitures */
-.grille-voitures { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 360px)); justify-content: center; gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
+.grille-voitures { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
 .carte {
   background: #fff; border-radius: var(--rayon); overflow: hidden; display: flex; flex-direction: column;
   box-shadow: 0 2px 12px rgba(31,29,26,.06); transition: transform .25s, box-shadow .25s;
@@ -111,6 +111,8 @@ h1, h2, h3 { font-family: var(--titre); font-weight: 600; line-height: 1.15; }
 .points { position: absolute; bottom: .7rem; left: 0; right: 0; display: flex; justify-content: center; gap: .4rem; pointer-events: none; }
 .point { pointer-events: auto; width: 8px; height: 8px; padding: 0; border: none; border-radius: 50%; background: rgba(255,255,255,.55); cursor: pointer; transition: width .2s, background .2s; }
 .point.actif { width: 20px; border-radius: 999px; background: #fff; }
+.slide-vide { display: flex; align-items: center; justify-content: center; background: var(--fond); }
+.slide-vide span { font-family: var(--titre); font-size: 1.4rem; color: rgba(255,255,255,.85); letter-spacing: .05em; }
 .badge-video { position: absolute; top: .8rem; right: .8rem; background: var(--or); color: #fff; font-size: .75rem; padding: .25rem .7rem; border-radius: 999px; }
 .galerie .tag {
   position: absolute; top: .8rem; left: .8rem; background: rgba(255,255,255,.92); color: var(--encre);
@@ -121,7 +123,7 @@ h1, h2, h3 { font-family: var(--titre); font-weight: 600; line-height: 1.15; }
 .carte .details { color: var(--gris); font-size: .9rem; margin: .3rem 0 .8rem; }
 .carte .desc { font-size: .95rem; flex: 1; }
 .carte-pied { display: flex; justify-content: space-between; align-items: center; margin-top: 1.2rem; }
-.carte .tarif { font-size: .9rem; color: var(--gris); }
+.carte .tarif { white-space: nowrap; font-size: .9rem; color: var(--gris); }
 .carte .tarif strong { font-family: var(--titre); font-size: 1.2rem; color: var(--encre); }
 
 /* Formules */
