@@ -44,6 +44,35 @@ h1, h2, h3 { font-family: var(--titre); font-weight: 600; line-height: 1.15; }
 .menu a:not(.btn):hover { color: var(--or); }
 .burger { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; }
 
+/* Sélecteur de langue */
+.nav { gap: 1.5rem; }
+.menu { order: 2; margin-left: auto; }
+.nav-droite { order: 3; display: flex; align-items: center; gap: .8rem; }
+.langues { display: flex; border: 1px solid #d8cfc0; border-radius: 999px; overflow: hidden; }
+.langues button { background: none; border: none; padding: .35rem .6rem; font: 500 .78rem var(--texte); color: var(--gris); cursor: pointer; letter-spacing: .05em; }
+.langues button + button { border-left: 1px solid #d8cfc0; }
+.langues button.actif { background: var(--encre); color: #fff; }
+
+/* Bouton WhatsApp flottant */
+.bouton-wa {
+  position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 20; width: 58px; height: 58px; border-radius: 50%;
+  background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25); transition: transform .2s;
+}
+.bouton-wa:hover { transform: scale(1.08); }
+.bouton-wa svg { width: 32px; height: 32px; }
+
+/* Comment ça marche */
+.etapes { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1050px; margin: 0 auto; counter-reset: none; }
+.etapes li { background: #fff; border-radius: var(--rayon); padding: 2rem 1.6rem; text-align: center; }
+.etapes .num { display: inline-flex; width: 44px; height: 44px; border-radius: 50%; align-items: center; justify-content: center; background: var(--or); color: #fff; font-family: var(--titre); font-size: 1.4rem; font-weight: 600; margin-bottom: .8rem; }
+.etapes h3 { font-size: 1.45rem; margin-bottom: .4rem; }
+.etapes p { color: var(--gris); font-size: .95rem; }
+
+/* Mention confidentialité du formulaire */
+.mention-rgpd { font-size: .8rem; color: var(--gris); margin-bottom: 1rem; }
+.mention-rgpd a, .options-note a { color: var(--or-fonce); text-decoration: underline; }
+
 /* Hero */
 .hero {
   position: relative; overflow: hidden; min-height: 82vh; display: flex; align-items: center;
@@ -190,6 +219,15 @@ details p { margin-top: .8rem; color: var(--gris); }
     background: var(--creme); padding: 1.5rem 5vw; border-bottom: 1px solid var(--creme-fonce);
   }
   .menu.ouvert { display: flex; }
+  .menu { margin-left: 0; }
+  .nav-droite { margin-left: auto; }
+  .etapes { grid-template-columns: 1fr; }
+  .bouton-wa { width: 52px; height: 52px; right: 1rem; bottom: 1rem; }
+  .nav { gap: .6rem; padding: .8rem 4vw; }
+  .logo { font-size: 1.35rem; }
+  .logo-embleme { width: 34px; height: 34px; }
+  .nav-droite { gap: .5rem; }
+  .langues button { padding: .3rem .45rem; font-size: .72rem; }
   .hero { min-height: auto; padding-top: calc(72vw + 1rem); padding-bottom: 3rem; }
   .hero::before, .hero::after { width: 100%; height: 76vw; bottom: auto; }
   .hero::before { background-position: 65% 85%; }
@@ -197,4 +235,21 @@ details p { margin-top: .8rem; color: var(--gris); }
   .atouts, .grille-formules, .footer { grid-template-columns: 1fr; }
   .formulaire { grid-template-columns: 1fr; padding: 1.5rem; }
   .formule.vedette { margin-top: .8rem; }
+}
+
+/* Page conditions générales / confidentialité */
+.texte-legal { max-width: 780px; margin: 0 auto; padding: 3.5rem 5vw 5rem; }
+.texte-legal h1 { font-size: clamp(2rem, 4vw, 2.6rem); margin: 2.5rem 0 .4rem; }
+.texte-legal h1:first-child { margin-top: 0; }
+.texte-legal h2 { font-size: 1.45rem; margin: 2rem 0 .5rem; }
+.texte-legal p, .texte-legal li { color: #3b3731; margin-bottom: .7rem; }
+.texte-legal ul { padding-left: 1.3rem; margin-bottom: .7rem; }
+.texte-legal a { color: var(--or-fonce); text-decoration: underline; }
+.texte-legal .maj { color: var(--gris); font-size: .9rem; }
+.texte-legal section { scroll-margin-top: 90px; }
+.footer-simple { display: block; padding: 1.5rem 5vw; }
+.footer-simple .copyright { border-top: none; padding-top: 0; }
+@media (max-width: 820px) {
+  .menu.menu-simple { display: flex; position: static; padding: 0; border: none; background: none; flex-direction: row; }
+  .page-termos .nav { flex-wrap: wrap; }
 }

@@ -1,16 +1,21 @@
 // ============================================================
 //  VOS VOITURES — modifiez simplement cette liste.
+//  Les textes existent en 3 langues : pt (portugais), fr (français), en (anglais).
 //  photos : la liste des photos du diaporama, la première s'affiche d'abord.
 //  video  : facultatif, ex. video: "videos/t1.mp4" (ajoutée à la fin du diaporama).
 // ============================================================
 const VOITURES = [
   {
     id: "coccinelle",
-    nom: "Volkswagen Carocha",
+    nom: { pt: "Volkswagen Carocha", fr: "Volkswagen Coccinelle", en: "Volkswagen Beetle" },
     annee: "1962",
     places: 4,
-    couleurTexte: "Azul",
-    description: "Redondo, alegre e cheio de charme: o Carocha de 1962 dá um toque retro inesquecível às suas fotografias.",
+    couleurTexte: { pt: "Azul", fr: "Bleue", en: "Blue" },
+    description: {
+      pt: "Redondo, alegre e cheio de charme: o Carocha de 1962 dá um toque retro inesquecível às suas fotografias.",
+      fr: "Ronde, joyeuse et pleine de charme : la Coccinelle de 1962 apporte une touche rétro inoubliable à vos photos.",
+      en: "Round, cheerful and full of charm: the 1962 Beetle adds an unforgettable retro touch to your photos.",
+    },
     musique: false,
     photos: ["images/voiture1.jpg", "images/galerie/carocha-2.jpg", "images/galerie/carocha-3.jpg"],
     video: "",
@@ -18,11 +23,15 @@ const VOITURES = [
   },
   {
     id: "mercedes-220s",
-    nom: "Mercedes-Benz 220 S",
+    nom: { pt: "Mercedes-Benz 220 S", fr: "Mercedes-Benz 220 S", en: "Mercedes-Benz 220 S" },
     annee: "",
     places: 5,
-    couleurTexte: "Preto",
-    description: "Uma elegância intemporal e muito conforto, com a música à sua escolha durante o trajeto.",
+    couleurTexte: { pt: "Preto", fr: "Noire", en: "Black" },
+    description: {
+      pt: "Uma elegância intemporal e muito conforto, com a música à sua escolha durante o trajeto.",
+      fr: "Une élégance intemporelle et beaucoup de confort, avec la musique de votre choix pendant le trajet.",
+      en: "Timeless elegance and plenty of comfort, with the music of your choice along the way.",
+    },
     musique: true,
     photos: ["images/voiture2.jpg", "images/galerie/mercedes-2.jpg"],
     video: "",
@@ -30,11 +39,15 @@ const VOITURES = [
   },
   {
     id: "combi-t1",
-    nom: "Volkswagen Pão de Forma T1",
+    nom: { pt: "Volkswagen Pão de Forma T1", fr: "Combi Volkswagen T1", en: "Volkswagen T1 Bus" },
     annee: "",
     places: 9,
-    couleurTexte: "Preto e creme",
-    description: "O mítico Pão de Forma para levar padrinhos, família ou amigos, com música e boa disposição.",
+    couleurTexte: { pt: "Preto e creme", fr: "Noir et crème", en: "Black and cream" },
+    description: {
+      pt: "O mítico Pão de Forma para levar padrinhos, família ou amigos, com música e boa disposição.",
+      fr: "Le mythique Combi pour emmener témoins, famille ou amis, en musique et dans la bonne humeur.",
+      en: "The legendary VW bus to carry the bridal party, family or friends, with music and good vibes.",
+    },
     musique: true,
     photos: ["images/voiture3.jpg", "images/galerie/t1-2.jpg", "images/galerie/t1-3.jpg"],
     video: "",
@@ -42,11 +55,15 @@ const VOITURES = [
   },
   {
     id: "iltis",
-    nom: "Volkswagen Iltis",
+    nom: { pt: "Volkswagen Iltis", fr: "Volkswagen Iltis", en: "Volkswagen Iltis" },
     annee: "",
     places: 4,
-    couleurTexte: "Verde",
-    description: "O jipe descapotável de carácter: original e aventureiro, perfeito para casamentos no campo e sessões fotográficas diferentes.",
+    couleurTexte: { pt: "Verde", fr: "Verte", en: "Green" },
+    description: {
+      pt: "O jipe descapotável de carácter: original e aventureiro, perfeito para casamentos no campo e sessões fotográficas diferentes.",
+      fr: "Le 4x4 décapotable plein de caractère : original et aventurier, parfait pour les mariages à la campagne et des séances photo hors du commun.",
+      en: "The convertible off-roader with character: original and adventurous, perfect for country weddings and unusual photo shoots.",
+    },
     musique: false,
     photos: [],
     video: "",
@@ -54,8 +71,8 @@ const VOITURES = [
   },
 ];
 
-// Adresse qui reçoit les demandes de réservation (voir README pour un envoi automatique).
-const EMAIL_RESERVATION = "MartinsEvent@gmail.com";
+// Texte d'une voiture dans la langue choisie
+const tr = champ => (typeof champ === "object" ? champ[langue] || champ.pt : champ);
 
 // ------------------------------------------------------------
 
@@ -64,22 +81,22 @@ const selectVoiture = document.getElementById("voiture");
 
 function galerieHTML(v) {
   const slides = v.photos.map((src, i) =>
-    `<div class="slide"><img src="${src}" alt="${v.nom} – foto ${i + 1}" loading="${i ? "lazy" : "eager"}"></div>`);
+    `<div class="slide"><img src="${src}" alt="${tr(v.nom)} – ${t("car.photo")} ${i + 1}" loading="${i ? "lazy" : "eager"}"></div>`);
   if (v.video) {
     slides.push(`<div class="slide"><video src="${v.video}" poster="${v.photos[0]}" controls playsinline preload="none"></video></div>`);
   }
   const n = slides.length;
-  if (!n) slides.push('<div class="slide slide-vide"><span>Fotos em breve</span></div>');
+  if (!n) slides.push(`<div class="slide slide-vide"><span>${t("car.breve")}</span></div>`);
   return `
     <div class="galerie" style="--fond: linear-gradient(135deg, ${v.couleur[0]}, ${v.couleur[1]})">
       <div class="piste">${slides.join("")}</div>
-      <span class="tag">${v.places} lugares</span>
+      <span class="tag">${v.places} ${t("car.lugares")}</span>
       ${slides.length > 1 ? `
-        <button class="fleche prec" aria-label="Foto anterior">‹</button>
-        <button class="fleche suiv" aria-label="Foto seguinte">›</button>
+        <button class="fleche prec" aria-label="${t("car.prec")}">‹</button>
+        <button class="fleche suiv" aria-label="${t("car.suiv")}">›</button>
         <div class="points">${slides.map((_, i) =>
-          `<button class="point${i ? "" : " actif"}" aria-label="Ver ${v.video && i === n - 1 ? "o vídeo" : "foto " + (i + 1)}"></button>`).join("")}</div>` : ""}
-      ${v.video ? '<span class="badge-video">▶ Vídeo</span>' : ""}
+          `<button class="point${i ? "" : " actif"}" aria-label="${v.video && i === n - 1 ? t("car.video") : t("car.photo") + " " + (i + 1)}"></button>`).join("")}</div>` : ""}
+      ${v.video ? `<span class="badge-video">${t("car.video")}</span>` : ""}
     </div>`;
 }
 
@@ -111,13 +128,13 @@ function afficherVoitures() {
     carte.innerHTML = `
       ${galerieHTML(v)}
       <div class="carte-corps">
-        <h3>${v.nom}</h3>
-        <p class="details">${[v.annee, v.couleurTexte, v.places + " lugares"].filter(Boolean).join(" · ")}</p>
-        <p class="desc">${v.description}</p>
-        ${v.musique ? '<span class="atout">♪ Sistema de som integrado</span>' : ""}
+        <h3>${tr(v.nom)}</h3>
+        <p class="details">${[v.annee, tr(v.couleurTexte), v.places + " " + t("car.lugares")].filter(Boolean).join(" · ")}</p>
+        <p class="desc">${tr(v.description)}</p>
+        ${v.musique ? `<span class="atout">${t("car.som")}</span>` : ""}
         <div class="carte-pied">
-          <span class="tarif"><strong>Sob consulta</strong></span>
-          <a href="#reserva" class="btn btn-small" data-voiture="${v.id}">Reservar</a>
+          <span class="tarif"><strong>${t("car.prix")}</strong></span>
+          <a href="#reserva" class="btn btn-small" data-voiture="${v.id}">${t("car.reserver")}</a>
         </div>
       </div>`;
     grille.appendChild(carte);
@@ -125,10 +142,14 @@ function afficherVoitures() {
   });
 }
 
-// Liste déroulante du formulaire
-selectVoiture.innerHTML =
-  `<option value="">Sem preferência</option>` +
-  VOITURES.map(v => `<option value="${v.id}">${v.nom}</option>`).join("");
+// Liste déroulante du formulaire (garde le choix quand on change de langue)
+function remplirSelectVoitures() {
+  const choix = selectVoiture.value;
+  selectVoiture.innerHTML =
+    `<option value="">${t("res.sanspref")}</option>` +
+    VOITURES.map(v => `<option value="${v.id}">${tr(v.nom)}</option>`).join("");
+  selectVoiture.value = choix;
+}
 
 // Options (música, DJ, decoração) : visibles dès qu'une voiture est choisie.
 // "Com música" n'est proposé que pour les voitures avec sistema de som.
@@ -136,13 +157,12 @@ const blocOptions = document.getElementById("options");
 function majOptions() {
   const v = VOITURES.find(x => x.id === selectVoiture.value);
   blocOptions.hidden = !v;
-  const musique = blocOptions.querySelector('input[value="Música"]');
+  const musique = blocOptions.querySelector('input[value="musique"]');
   const dispo = !v || v.musique;
   musique.disabled = !dispo;
   if (!dispo) musique.checked = false;
   musique.closest(".option").classList.toggle("indispo", !dispo);
-  musique.closest(".option").querySelector("small").textContent =
-    dispo ? "Sistema de som a bordo, com a sua playlist" : "Indisponível neste carro";
+  blocOptions.querySelector(".opt-musique-d").textContent = t(dispo ? "opt.musique.d" : "opt.musique.non");
 }
 selectVoiture.addEventListener("change", majOptions);
 
@@ -178,33 +198,43 @@ form.addEventListener("submit", e => {
   });
 
   if (!valide) {
-    retour.textContent = "Por favor, preencha corretamente os campos assinalados com *.";
+    retour.textContent = t("res.erreur");
     retour.className = "form-retour erreur";
     return;
   }
 
   const d = Object.fromEntries(new FormData(form));
   const voiture = VOITURES.find(v => v.id === d.voiture);
+  const libelleOption = { musique: "opt.musique", dj: "opt.dj", deco: "opt.deco" };
+  const options = new FormData(form).getAll("options").map(o => t(libelleOption[o]).replace(/^\S+\s/, ""));
+  const evenement = t("res.ev." + d.evenement);
   const corps = [
-    `Nome: ${d.nom}`,
+    `${t("mail.nom")}: ${d.nom}`,
     `E-mail: ${d.email}`,
-    `Telefone: ${d.tel}`,
-    `Data: ${new Date(d.date).toLocaleDateString("pt-PT")}`,
-    `Evento: ${d.evenement}`,
-    `Carro: ${voiture ? voiture.nom : "Sem preferência"}`,
-    `Opções: ${new FormData(form).getAll("options").join(", ") || "-"}`,
-    `Local: ${d.lieu || "-"}`,
+    `${t("mail.tel")}: ${d.tel}`,
+    `${t("mail.date")}: ${new Date(d.date).toLocaleDateString({ pt: "pt-PT", fr: "fr-FR", en: "en-GB" }[langue])}`,
+    `${t("mail.evenement")}: ${evenement}`,
+    `${t("mail.voiture")}: ${voiture ? tr(voiture.nom) : t("res.sanspref")}`,
+    `${t("mail.options")}: ${options.join(", ") || "-"}`,
+    `${t("mail.lieu")}: ${d.lieu || "-"}`,
+    `${t("mail.langue")}: ${langue.toUpperCase()}`,
     ``,
     d.message || "",
   ].join("\n");
 
   // Ouvre la messagerie du visiteur avec la demande pré-remplie.
   window.location.href =
-    `mailto:${EMAIL_RESERVATION}?subject=${encodeURIComponent("Pedido de reserva – " + d.evenement)}&body=${encodeURIComponent(corps)}`;
+    `mailto:${CONTACT.email}?subject=${encodeURIComponent(t("mail.sujet") + " – " + evenement)}&body=${encodeURIComponent(corps)}`;
 
-  retour.textContent = "Obrigado! O seu e-mail vai abrir com o pedido já preenchido. Responderemos com a maior brevidade.";
+  retour.textContent = t("res.ok");
   retour.className = "form-retour ok";
 });
 
-document.getElementById("annee").textContent = new Date().getFullYear();
-afficherVoitures();
+// À chaque changement de langue : on redessine les voitures et les textes dynamiques
+document.addEventListener("langue", () => {
+  afficherVoitures();
+  remplirSelectVoitures();
+  majOptions();
+  if (retour.textContent) retour.textContent = t(retour.classList.contains("ok") ? "res.ok" : "res.erreur");
+});
+appliquerLangue();

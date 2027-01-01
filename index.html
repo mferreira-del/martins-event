@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Martins Event — Aluguer de carros clássicos para casamentos e eventos</title>
-  <meta name="description" content="Aluguer de carros clássicos com motorista para casamentos, batizados, aniversários e eventos no Porto e arredores (Penafiel, Paredes, Marco de Canaveses): Volkswagen Carocha de 1962, Mercedes-Benz 220 S, Volkswagen Pão de Forma T1 e Volkswagen Iltis.">
+  <title data-i18n-titre="meta.titre">Martins Event — Aluguer de carros clássicos para casamentos e eventos no Porto</title>
+  <meta name="description" data-i18n-desc="meta.desc" content="Aluguer de carros clássicos com motorista para casamentos, batizados, aniversários e eventos no Porto e arredores (Penafiel, Paredes, Marco de Canaveses): Volkswagen Carocha de 1962, Mercedes-Benz 220 S, Volkswagen Pão de Forma T1 e Volkswagen Iltis.">
   <link rel="icon" href="images/logo-embleme.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,155 +14,147 @@
 
   <header class="nav">
     <a href="#" class="logo"><img src="images/logo-embleme.svg" alt="" class="logo-embleme">Martins <span>Event</span></a>
-    <button class="burger" aria-label="Abrir o menu" aria-expanded="false">☰</button>
+    <div class="nav-droite">
+      <div class="langues" role="group" aria-label="Língua / Langue / Language">
+        <button type="button" data-langue="pt">PT</button>
+        <button type="button" data-langue="fr">FR</button>
+        <button type="button" data-langue="en">EN</button>
+      </div>
+      <button class="burger" data-i18n-attr="aria-label:nav.menu" aria-label="Abrir o menu" aria-expanded="false">☰</button>
+    </div>
     <nav class="menu">
-      <a href="#frota">Os nossos carros</a>
-      <a href="#preco">Preço</a>
-      <a href="#faq">Perguntas</a>
-      <a href="#reserva" class="btn btn-small">Reservar</a>
+      <a href="#frota" data-i18n="nav.carros">Os nossos carros</a>
+      <a href="#como" data-i18n="nav.como">Como funciona</a>
+      <a href="#preco" data-i18n="nav.preco">Preço</a>
+      <a href="#faq" data-i18n="nav.faq">Perguntas</a>
+      <a href="#reserva" class="btn btn-small" data-i18n="nav.reservar">Reservar</a>
     </nav>
   </header>
 
   <section class="hero">
     <div class="hero-content">
-      <p class="eyebrow">Casamentos · Batizados · Eventos</p>
-      <h1>Chegue com elegância<br>no dia mais importante</h1>
-      <p class="lead">Quatro carros clássicos cheios de charme, conduzidos pelo nosso motorista. Para que cada chegada se torne uma recordação.</p>
+      <p class="eyebrow" data-i18n="hero.eyebrow">Casamentos · Batizados · Eventos</p>
+      <h1 data-i18n="hero.titre">Chegue com elegância<br>no dia mais importante</h1>
+      <p class="lead" data-i18n="hero.lead">Quatro carros clássicos cheios de charme, conduzidos pelo nosso motorista. Para que cada chegada se torne uma recordação.</p>
       <div class="hero-actions">
-        <a href="#reserva" class="btn">Pedir orçamento</a>
-        <a href="#frota" class="btn btn-ghost">Ver os carros</a>
+        <a href="#reserva" class="btn" data-i18n="hero.devis">Pedir orçamento</a>
+        <a href="#frota" class="btn btn-ghost" data-i18n="hero.voir">Ver os carros</a>
       </div>
     </div>
   </section>
 
   <section class="atouts">
-    <div><strong>Motorista incluído</strong><span>Aproveite o dia, nós conduzimos</span></div>
-    <div><strong>Carros com carácter</strong><span>Carocha de 1962, Mercedes 220 S, Pão de Forma T1, Iltis</span></div>
-    <div><strong>Porto e arredores</strong><span>Penafiel, Paredes, Marco de Canaveses… e mais longe sob consulta</span></div>
+    <div><strong data-i18n="atout1.t">Motorista incluído</strong><span data-i18n="atout1.d">Aproveite o dia, nós conduzimos</span></div>
+    <div><strong data-i18n="atout2.t">Carros com carácter</strong><span data-i18n="atout2.d">Carocha de 1962, Mercedes 220 S, Pão de Forma T1, Iltis</span></div>
+    <div><strong data-i18n="atout3.t">Porto e arredores</strong><span data-i18n="atout3.d">Penafiel, Paredes, Marco de Canaveses… e mais longe sob consulta</span></div>
   </section>
 
   <section id="frota" class="section">
-    <h2>A nossa frota</h2>
-    <p class="section-intro">Quatro carros clássicos cuidadosamente mantidos, cada um com o seu carácter.</p>
+    <h2 data-i18n="frota.titre">A nossa frota</h2>
+    <p class="section-intro" data-i18n="frota.intro">Quatro carros clássicos cuidadosamente mantidos, cada um com o seu carácter.</p>
     <div class="grille-voitures" id="grille-voitures"><!-- preenchido por script.js --></div>
   </section>
 
-  <section id="preco" class="section section-alt">
-    <h2>O nosso preço</h2>
-    <p class="section-intro">Servimos o Porto e arredores. O preço é calculado consoante a distância do seu evento.</p>
+  <section id="como" class="section section-alt">
+    <h2 data-i18n="como.titre">Como funciona</h2>
+    <p class="section-intro" data-i18n="como.intro">Reservar o seu carro é simples, em três passos.</p>
+    <ol class="etapes">
+      <li><span class="num">1</span><h3 data-i18n="como.1.t">Escolha o carro</h3><p data-i18n="como.1.d">Escolha o seu carro preferido e as opções: música, DJ ou decoração.</p></li>
+      <li><span class="num">2</span><h3 data-i18n="como.2.t">Receba o orçamento</h3><p data-i18n="como.2.d">Confirmamos a disponibilidade para a sua data e enviamos-lhe um orçamento consoante a distância.</p></li>
+      <li><span class="num">3</span><h3 data-i18n="como.3.t">Reserve com um sinal</h3><p data-i18n="como.3.d">A reserva fica confirmada com o pagamento do sinal, reembolsável até 14 dias antes do evento.</p></li>
+    </ol>
+  </section>
+
+  <section id="preco" class="section">
+    <h2 data-i18n="preco.titre">O nosso preço</h2>
+    <p class="section-intro" data-i18n="preco.intro">Servimos o Porto e arredores. O preço é calculado consoante a distância do seu evento.</p>
     <div class="grille-formules tarif-unique">
       <div class="formule vedette">
-        <h3>Dia completo com motorista</h3>
-        <p class="prix"><span>Sob consulta</span></p>
+        <h3 data-i18n="preco.carte">Dia completo com motorista</h3>
+        <p class="prix"><span data-i18n="preco.prix">Sob consulta</span></p>
         <ul>
-          <li>Carro à sua disposição durante o dia</li>
-          <li>Porto, Penafiel, Paredes, Marco de Canaveses e arredores</li>
-          <li>Motorista incluído</li>
-          <li>À escolha: Carocha, Mercedes 220 S, Pão de Forma T1 ou Iltis</li>
-          <li>Música a bordo no Mercedes e no Pão de Forma</li>
-          <li>Opções: DJ e decoração do carro</li>
+          <li data-i18n="preco.l1">Carro à sua disposição durante o dia</li>
+          <li data-i18n="preco.l2">Porto, Penafiel, Paredes, Marco de Canaveses e arredores</li>
+          <li data-i18n="preco.l3">Motorista incluído</li>
+          <li data-i18n="preco.l4">À escolha: Carocha, Mercedes 220 S, Pão de Forma T1 ou Iltis</li>
+          <li data-i18n="preco.l5">Música a bordo no Mercedes e no Pão de Forma</li>
+          <li data-i18n="preco.l6">Opções: DJ e decoração do carro</li>
         </ul>
-        <a href="#reserva" class="btn">Pedir orçamento</a>
+        <a href="#reserva" class="btn" data-i18n="hero.devis">Pedir orçamento</a>
       </div>
     </div>
   </section>
 
-  <section id="reserva" class="section">
-    <h2>Pedido de reserva</h2>
-    <p class="section-intro">Indique a data e o local: confirmamos a disponibilidade e enviamos-lhe o orçamento.</p>
+  <section id="reserva" class="section section-alt">
+    <h2 data-i18n="res.titre">Pedido de reserva</h2>
+    <p class="section-intro" data-i18n="res.intro">Indique a data e o local: confirmamos a disponibilidade e enviamos-lhe o orçamento.</p>
     <form id="form-reservation" class="formulaire" novalidate>
       <div class="champ">
-        <label for="nom">Nome *</label>
+        <label for="nom" data-i18n="res.nom">Nome *</label>
         <input id="nom" name="nom" required autocomplete="name">
       </div>
       <div class="champ">
-        <label for="email">E-mail *</label>
+        <label for="email" data-i18n="res.email">E-mail *</label>
         <input id="email" name="email" type="email" required autocomplete="email">
       </div>
       <div class="champ">
-        <label for="tel">Telefone *</label>
+        <label for="tel" data-i18n="res.tel">Telefone *</label>
         <input id="tel" name="tel" type="tel" required autocomplete="tel">
       </div>
       <div class="champ">
-        <label for="date">Data do evento *</label>
+        <label for="date" data-i18n="res.date">Data do evento *</label>
         <input id="date" name="date" type="date" required>
       </div>
       <div class="champ">
-        <label for="evenement">Tipo de evento</label>
+        <label for="evenement" data-i18n="res.evenement">Tipo de evento</label>
         <select id="evenement" name="evenement">
-          <option>Casamento</option>
-          <option>Batizado</option>
-          <option>Aniversário</option>
-          <option>Festa / gala</option>
-          <option>Filmagem / sessão fotográfica</option>
-          <option>Outro</option>
+          <option value="casamento" data-i18n="res.ev.casamento">Casamento</option>
+          <option value="batizado" data-i18n="res.ev.batizado">Batizado</option>
+          <option value="aniversario" data-i18n="res.ev.aniversario">Aniversário</option>
+          <option value="festa" data-i18n="res.ev.festa">Festa / gala</option>
+          <option value="foto" data-i18n="res.ev.foto">Filmagem / sessão fotográfica</option>
+          <option value="outro" data-i18n="res.ev.outro">Outro</option>
         </select>
       </div>
       <div class="champ">
-        <label for="voiture">Carro pretendido</label>
+        <label for="voiture" data-i18n="res.voiture">Carro pretendido</label>
         <select id="voiture" name="voiture"><!-- preenchido por script.js --></select>
       </div>
       <fieldset id="options" class="champ-large options" hidden>
-        <legend>Opções para o seu carro</legend>
-        <label class="option"><input type="checkbox" name="options" value="Música"><span><strong>♪ Com música</strong><small>Sistema de som a bordo, com a sua playlist</small></span></label>
-        <label class="option"><input type="checkbox" name="options" value="DJ"><span><strong>🎧 Com DJ</strong><small>Um DJ para animar o seu evento</small></span></label>
-        <label class="option"><input type="checkbox" name="options" value="Decoração"><span><strong>💐 Com decoração</strong><small>Fitas e flores no carro</small></span></label>
-        <p class="options-note">Preço das opções incluído no orçamento.</p>
+        <legend data-i18n="res.options">Opções para o seu carro</legend>
+        <label class="option"><input type="checkbox" name="options" value="musique"><span><strong data-i18n="opt.musique">♪ Com música</strong><small class="opt-musique-d" data-i18n="opt.musique.d">Sistema de som a bordo, com a sua playlist</small></span></label>
+        <label class="option"><input type="checkbox" name="options" value="dj"><span><strong data-i18n="opt.dj">🎧 Com DJ</strong><small data-i18n="opt.dj.d">Um DJ para animar o seu evento</small></span></label>
+        <label class="option"><input type="checkbox" name="options" value="deco"><span><strong data-i18n="opt.deco">💐 Com decoração</strong><small data-i18n="opt.deco.d">Fitas e flores no carro</small></span></label>
+        <p class="options-note" data-i18n="res.options.note">Preço das opções incluído no orçamento.</p>
       </fieldset>
       <div class="champ champ-large">
-        <label for="lieu">Local do evento (cidade / morada) *</label>
+        <label for="lieu" data-i18n="res.lieu">Local do evento (cidade / morada) *</label>
         <input id="lieu" name="lieu" required>
       </div>
       <div class="champ champ-large">
-        <label for="message">A sua mensagem</label>
-        <textarea id="message" name="message" rows="4" placeholder="Horários, número de trajetos, igreja, quinta…"></textarea>
+        <label for="message" data-i18n="res.message">A sua mensagem</label>
+        <textarea id="message" name="message" rows="4" data-i18n-attr="placeholder:res.message.ph" placeholder="Horários, número de trajetos, igreja, quinta…"></textarea>
       </div>
       <div class="champ-large">
-        <button type="submit" class="btn">Enviar pedido</button>
+        <p class="mention-rgpd" data-i18n="res.consent"></p>
+        <button type="submit" class="btn" data-i18n="res.envoyer">Enviar pedido</button>
         <p id="form-retour" class="form-retour" role="status"></p>
       </div>
     </form>
   </section>
 
-  <section id="faq" class="section section-alt">
-    <h2>Perguntas frequentes</h2>
+  <section id="faq" class="section">
+    <h2 data-i18n="faq.titre">Perguntas frequentes</h2>
     <div class="faq">
-      <details>
-        <summary>Como faço uma reserva?</summary>
-        <p>Preencha o formulário de pedido de reserva ou contacte-nos por telefone ou e-mail. Confirmamos a disponibilidade do carro para a sua data e enviamos-lhe o orçamento. A reserva fica confirmada após o pagamento do sinal.</p>
-      </details>
-      <details>
-        <summary>É pedido um sinal?</summary>
-        <p>Sim, para garantir a sua data é pedido um sinal no momento da reserva.</p>
-      </details>
-      <details>
-        <summary>E se tiver de cancelar?</summary>
-        <p>O sinal é reembolsado se o cancelamento for feito pelo menos 14 dias antes do evento. Depois desse prazo, o sinal não é reembolsável.</p>
-      </details>
-      <details>
-        <summary>Como é calculado o preço?</summary>
-        <p>O preço inclui o carro e o motorista e depende sobretudo da distância a percorrer até ao local do seu evento. Indique-nos a data e o local e enviamos-lhe um orçamento personalizado.</p>
-      </details>
-      <details>
-        <summary>Onde estão disponíveis?</summary>
-        <p>Servimos o Porto e arredores, nomeadamente Penafiel, Paredes e Marco de Canaveses. O seu evento é mais longe? Contacte-nos para confirmarmos: nada é impossível!</p>
-      </details>
-      <details>
-        <summary>Quantas pessoas cabem em cada carro?</summary>
-        <p>O Volkswagen Carocha tem 4 lugares, o Mercedes-Benz 220 S tem 5 lugares, o Volkswagen Pão de Forma T1 tem 9 lugares, ideal para os padrinhos ou a família, e o Volkswagen Iltis tem 4 lugares.</p>
-      </details>
-      <details>
-        <summary>Posso alugar o carro sem motorista?</summary>
-        <p>Não, os nossos carros são alugados sempre com motorista, para o seu conforto e segurança.</p>
-      </details>
-      <details>
-        <summary>Posso escolher a música?</summary>
-        <p>Sim! O Mercedes-Benz 220 S e o Pão de Forma T1 têm sistema de som integrado: basta trazer a sua música.</p>
-      </details>
-      <details>
-        <summary>Com quanta antecedência devo reservar?</summary>
-        <p>Quanto mais cedo, melhor: os sábados de primavera e verão são as datas mais procuradas para casamentos.</p>
-      </details>
+      <details><summary data-i18n="faq.1.q"></summary><p data-i18n="faq.1.r"></p></details>
+      <details><summary data-i18n="faq.2.q"></summary><p data-i18n="faq.2.r"></p></details>
+      <details><summary data-i18n="faq.3.q"></summary><p data-i18n="faq.3.r"></p></details>
+      <details><summary data-i18n="faq.4.q"></summary><p data-i18n="faq.4.r"></p></details>
+      <details><summary data-i18n="faq.5.q"></summary><p data-i18n="faq.5.r"></p></details>
+      <details><summary data-i18n="faq.6.q"></summary><p data-i18n="faq.6.r"></p></details>
+      <details><summary data-i18n="faq.7.q"></summary><p data-i18n="faq.7.r"></p></details>
+      <details><summary data-i18n="faq.8.q"></summary><p data-i18n="faq.8.r"></p></details>
+      <details><summary data-i18n="faq.9.q"></summary><p data-i18n="faq.9.r"></p></details>
     </div>
   </section>
 
@@ -170,20 +162,40 @@
     <div>
       <img src="images/logo-embleme.svg" alt="" class="logo-footer">
       <p class="logo">Martins <span>Event</span></p>
-      <p>Aluguer de carros clássicos com motorista para os seus eventos.</p>
+      <p data-i18n="foot.slogan">Aluguer de carros clássicos com motorista para os seus eventos.</p>
     </div>
     <div>
-      <p><strong>Contacto</strong></p>
-      <p>📞 <a href="tel:+32xxxxxxxxx">+32 xxx xx xx xx</a><br>✉️ <a href="mailto:MartinsEvent@gmail.com">MartinsEvent@gmail.com</a></p>
+      <p><strong data-i18n="foot.contact">Contacto</strong></p>
+      <p class="contacts">
+        <a class="lien-tel" href="#">📞 <span class="tel-affiche"></span></a><br>
+        <a class="lien-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a><br>
+        <a class="lien-mail" href="#">✉️ <span class="mail-affiche"></span></a>
+      </p>
+      <div class="reseaux" hidden>
+        <p><strong data-i18n="foot.suivre">Siga-nos</strong></p>
+        <p>
+          <a class="lien-instagram" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+          <a class="lien-facebook" href="#" target="_blank" rel="noopener" hidden>Facebook</a>
+        </p>
+      </div>
     </div>
     <div>
-      <p><strong>Zona de atuação</strong></p>
-      <p>Porto e arredores:<br>Penafiel, Paredes, Marco de Canaveses</p>
-      <p>Mais longe? Contacte-nos, nada é impossível!</p>
+      <p><strong data-i18n="foot.zone">Zona de atuação</strong></p>
+      <p data-i18n="foot.zone.d">Porto e arredores:<br>Penafiel, Paredes, Marco de Canaveses</p>
+      <p data-i18n="foot.zone.loin">Mais longe? Contacte-nos, nada é impossível!</p>
     </div>
-    <p class="copyright">© <span id="annee"></span> Martins Event · Termos e condições · Política de privacidade · <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></p>
+    <p class="copyright">© <span id="annee"></span> Martins Event ·
+      <a href="termos.html#termos" data-i18n="foot.termos">Termos e condições</a> ·
+      <a href="termos.html#privacidade" data-i18n="foot.privacidade">Política de privacidade</a> ·
+      <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener" data-i18n="foot.reclamacoes">Livro de Reclamações</a></p>
   </footer>
 
+  <a class="bouton-wa lien-wa" href="#" target="_blank" rel="noopener" data-i18n-attr="aria-label:wa.label;title:wa.label" aria-label="Fale connosco no WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.8-1.9-6 0-5.8 4.8-10.6 10.9-10.6s10.9 4.8 10.9 10.6S22.1 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+  </a>
+
+  <script src="i18n.js"></script>
+  <script src="contact.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

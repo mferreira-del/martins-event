@@ -16,6 +16,30 @@ Double-cliquez sur `index.html` : il s'ouvre dans votre navigateur.
 
 Format photo conseillé : paysage, environ 1600 px de large pour la bannière et 1200 × 900 px pour les voitures.
 
+## Fichiers
+| Fichier | Contenu |
+|---|---|
+| `index.html` | La page d'accueil |
+| `termos.html` | Conditions générales et politique de confidentialité (3 langues) |
+| `i18n.js` | **Tous les textes du site en portugais, français et anglais** |
+| `contact.js` | **Vos coordonnées** : téléphone, WhatsApp, e-mail, Instagram, Facebook |
+| `script.js` | Les voitures (photos, descriptions en 3 langues) et le formulaire |
+| `style.css` | Les couleurs et la mise en page |
+
+## Langues (PT / FR / EN)
+- Le visiteur voit le site dans la langue de son navigateur (portugais par défaut) et peut changer avec les boutons PT / FR / EN.
+- Son choix est mémorisé. On peut aussi partager un lien dans une langue précise : `…/?lang=fr`.
+- Pour modifier un texte, changez-le dans `i18n.js`, **dans les 3 langues**.
+- Les conditions générales (`termos.html`) ont un bloc par langue.
+
+## Coordonnées
+Tout se change dans `contact.js` : le téléphone et le numéro WhatsApp (encore provisoires), l'e-mail, et les liens Instagram et Facebook.
+Tant qu'un lien Instagram ou Facebook est vide, il n'apparaît pas sur le site.
+
+## À compléter avant publication
+- `contact.js` : le vrai numéro de téléphone et de WhatsApp.
+- `termos.html` : nom ou dénomination légale, NIF et adresse, dans les 3 blocs de langue (cherchez les crochets `[ ]`).
+
 ## Photos et vidéos des voitures (diaporama)
 Chaque voiture a son diaporama. Dans `script.js`, en haut, chaque voiture a une ligne `photos` et une ligne `video` :
 
